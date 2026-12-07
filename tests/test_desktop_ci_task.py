@@ -366,8 +366,8 @@ class DesktopCiTaskTests(unittest.TestCase):
                     self.assertEqual(primary["OPENSTACK"], "false")
                     self.assertEqual(primary["TESTINGFARM"], "false")
                     extra = self.params_for(triggers[1])
-                    self.assertEqual(extra["TESTINGFARM"], "false")
-                    self.assertEqual(extra["OPENSTACK"], "true")
+                    self.assertEqual(extra["TESTINGFARM"], "true")
+                    self.assertEqual(extra["OPENSTACK"], "false")
                     self.assertEqual(extra["FIPS"], "false")
                     self.assertEqual(extra["RUN_TAGS"], "gate-non-fips")
                     for key in ("VERSION", "AUTH", "ARCH", "QECORE_COREDUMP_FETCH"):

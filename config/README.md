@@ -63,17 +63,17 @@ The Firefox x86_64 RHEL 10.2+ override also defines:
 
 ```json
 "extra_run": {
-  "params": { "OPENSTACK": "true", "TESTINGFARM": "false", "FIPS": "false" },
+  "params": { "OPENSTACK": "false", "TESTINGFARM": "true", "FIPS": "false" },
   "run_tags": "gate-non-fips"
 }
 ```
 
 This starts two builds of the same Jenkins job in parallel: the normal FIPS
-gating suite on Beaker and a non-FIPS run on OpenStack. Both use the same
+gating suite on Beaker and a non-FIPS run on Testing Farm. Both use the same
 snapshot image, registry authentication, architecture, and common job settings.
-To switch the extra run to Testing Farm, set `OPENSTACK=false` and
-`TESTINGFARM=true` in its `params`. Testing Farm uses its normal pool selection
-unless `TF_POOL` is supplied.
+To move the extra run to OpenStack, set `OPENSTACK=true` and
+`TESTINGFARM=false` in its `params`. Testing Farm uses its normal pool selection
+unless `TF_POOL` is supplied; x86_64 defaults to AWS.
 
 The extra run is deliberately limited to **Firefox on x86_64 with a final
 resolved `FIPS=true` setting** and an `extra_run` configuration. Thunderbird,
