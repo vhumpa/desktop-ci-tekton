@@ -16,15 +16,16 @@ These set the starting values before overrides are applied.
 
 ```json
 "defaults": {
-  "x86_64":  { "OPENSTACK": "true" },
+  "x86_64":  { "OPENSTACK": "false", "TESTINGFARM": "false" },
   "aarch64": { "TESTINGFARM": "true" },
   "s390x":   { "TESTINGFARM": "true" },
   "ppc64le": { "TESTINGFARM": "true" }
 }
 ```
 
-The above means: x86_64 runs on OpenStack by default, secondary architectures
-use Testing Farm by default.
+The above means: x86_64 runs on Beaker, secondary architectures use Testing
+Farm. OpenStack is disbanded, so no override selects it. The x86_64 default is
+explicit Beaker for now; it can be moved to Testing Farm or ITUP later.
 
 ## Overrides
 

@@ -350,6 +350,9 @@ class DesktopCiTaskTests(unittest.TestCase):
             ("firefox", "10.3", "s390x", 1),
             ("firefox", "10.3", "ppc64le", 1),
             ("thunderbird", "10.3", "x86_64", 1),
+            ("thunderbird", "10.1", "x86_64", 1),
+            ("flatpak-runtime", "10.3", "x86_64", 1),
+            ("flatpak-sdk", "10.3", "x86_64", 1),
             ("gnome-shell", "10.3", "x86_64", 1),
         )
         for component, rhel, arch, expected in cases:
@@ -376,6 +379,23 @@ class DesktopCiTaskTests(unittest.TestCase):
                     self.assertEqual(triggers[0]["transport"], "query")
                     self.assertEqual(outputs["EXTRA_REQUEST_URL"], "")
                     self.assertEqual(outputs["EXTRA_ARTIFACTS_URL"], "")
+                    if arch == "x86_64":
+                        self.assertEqual(primary["OPENSTACK"], "false")
+                        self.assertEqual(primary["TESTINGFARM"], "false")
+                    else:
+                        self.assertEqual(primary["TESTINGFARM"], "true")
+
+    def test_checked_in_overrides_never_select_openstack(self):
+        config = json.loads((TASK_FILE.parents[1] / "config" / "overrides.json").read_text())
+        for component in ("firefox", "thunderbird", "flatpak-runtime", "flatpak-sdk"):
+            for rhel in ("10.0", "10.1", "10.2", "10.3", "10.4"):
+                with self.subTest(component=component, rhel=rhel):
+                    completed, events, outputs = self.run_task(
+                        component=component, rhel=rhel, arch="x86_64", config=config,
+                    )
+                    self.assertEqual(completed.returncode, 0, completed.stdout)
+                    for trigger in self.event_list(events, "trigger"):
+                        self.assertEqual(self.params_for(trigger)["OPENSTACK"], "false")
 
     def test_queues_and_builds_can_wait_independently(self):
         completed, events, outputs = self.run_task(

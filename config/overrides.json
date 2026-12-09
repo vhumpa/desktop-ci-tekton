@@ -1,7 +1,7 @@
 {
   "_docs": "See README.md in this directory for usage instructions and examples.",
   "defaults": {
-    "x86_64":  { "OPENSTACK": "true" },
+    "x86_64":  { "OPENSTACK": "false", "TESTINGFARM": "false" },
     "aarch64": { "TESTINGFARM": "true" },
     "s390x":   { "TESTINGFARM": "true" },
     "ppc64le": { "TESTINGFARM": "true" }
